@@ -14,6 +14,39 @@ const emergencyNumbers = [
   { name: "Ambulance", number: "102", icon: "🚑" },
 ];
 
+const cyberBureau = {
+  phones: ["9851286770", "01-5319044"],
+  email: "cyberbureau@nepalpolice.gov.np",
+  website: "https://cyberbureau.nepalpolice.gov.np/",
+};
+
+const incidentGuidance = [
+  {
+    title: "Serious injury or someone has died",
+    steps: [
+      "Get to a safe place and call Nepal Police at 100. If the person may still be alive or you are unsure, call an ambulance at 102 immediately.",
+      "Give responders the exact location, what happened, how many people are hurt, and any ongoing danger.",
+      "Do not touch or move the person or possible evidence unless needed to protect life or avoid immediate danger. Follow instructions from police and medical responders.",
+    ],
+  },
+  {
+    title: "Cyberbullying or online threats",
+    steps: [
+      "Do not retaliate. Save messages, account names, links, and dates as evidence; block and report the account on the platform.",
+      "Tell someone you trust. Report cybercrime to the Nepal Police Cyber Bureau using the contacts below.",
+      "If a threat puts someone in immediate physical danger, move to safety and call Nepal Police at 100.",
+    ],
+  },
+  {
+    title: "Scams, violence, or a missing person",
+    steps: [
+      "For immediate danger, call Nepal Police at 100. For a medical emergency, call 102; for a fire, call 101.",
+      "For suspected online or financial fraud, contact your bank or payment provider promptly and report it to the Cyber Bureau. Never share passwords or one-time codes.",
+      "For a missing person, contact the nearest police station as soon as possible and provide a recent photo, last known location, and time last seen.",
+    ],
+  },
+];
+
 const provincialHospitals = [
   {
     province: "Koshi",
@@ -279,7 +312,7 @@ export default function App() {
           <section className="section">
             <div className="form-card">
               <h1>Report an Incident</h1>
-              <p>Provide information about the incident.</p>
+              <p>Choose the closest category for a crime, disaster, accident, or other safety incident.</p>
 
               <form onSubmit={submitReport}>
                 <label>Full Name</label>
@@ -300,12 +333,52 @@ export default function App() {
                 <label>Incident Category</label>
                 <select value={form.category}
                   onChange={e => setForm({...form, category:e.target.value})}>
-                  <option>Other</option>
-                  <option>Accident</option>
-                  <option>Fire</option>
-                  <option>Medical Emergency</option>
-                  <option>Public Safety</option>
-                  <option>Natural Disaster</option>
+                  <optgroup label="Crime and personal safety">
+                    <option>Theft or Robbery</option>
+                    <option>Burglary or Trespassing</option>
+                    <option>Murder or Homicide</option>
+                    <option>Assault or Violence</option>
+                    <option>Domestic Violence</option>
+                    <option>Sexual Violence or Abuse</option>
+                    <option>Child Abuse</option>
+                    <option>Kidnapping or Human Trafficking</option>
+                    <option>Extortion or Blackmail</option>
+                    <option>Fraud or Financial Crime</option>
+                    <option>Stalking</option>
+                    <option>Identity Theft</option>
+                    <option>Threats or Harassment</option>
+                    <option>Vandalism or Property Damage</option>
+                    <option>Drug-Related Crime</option>
+                    <option>Cyberbullying or Online Harassment</option>
+                    <option>Cybercrime or Online Scam</option>
+                    <option>Missing Person</option>
+                    <option>Suspicious Activity</option>
+                  </optgroup>
+                  <optgroup label="Disasters and hazards">
+                    <option>Earthquake</option>
+                    <option>Flood</option>
+                    <option>Landslide or Avalanche</option>
+                    <option>Fire or Wildfire</option>
+                    <option>Storm or Lightning</option>
+                    <option>Extreme Weather</option>
+                    <option>Drought</option>
+                    <option>Volcanic Activity or Ashfall</option>
+                    <option>Industrial or Chemical Incident</option>
+                  </optgroup>
+                  <optgroup label="Accidents and medical emergencies">
+                    <option>Road or Traffic Accident</option>
+                    <option>Workplace Accident</option>
+                    <option>Electrical Accident</option>
+                    <option>Construction Accident</option>
+                    <option>Boating or Aviation Accident</option>
+                    <option>Drowning</option>
+                    <option>Medical Emergency</option>
+                    <option>Serious Injury or Death</option>
+                  </optgroup>
+                  <optgroup label="Other">
+                    <option>Public Safety</option>
+                    <option>Other</option>
+                  </optgroup>
                 </select>
 
                 <label>Incident Description</label>
@@ -404,6 +477,20 @@ export default function App() {
             <h1>Emergency Contacts</h1>
             <p>National emergency short codes and selected referral hospitals by province.</p>
 
+            <div className="emergency-guidance">
+              <h2>What to do</h2>
+              <div className="cards">
+                {incidentGuidance.map(({ title, steps }) => (
+                  <article className="card guidance-card" key={title}>
+                    <h3>{title}</h3>
+                    <ol>
+                      {steps.map((step) => <li key={step}>{step}</li>)}
+                    </ol>
+                  </article>
+                ))}
+              </div>
+            </div>
+
             <div className="cards emergency-grid">
               {emergencyNumbers.map(({ name, number, icon }) => (
                 <article className="card emergency" key={number}>
@@ -414,6 +501,23 @@ export default function App() {
                 </article>
               ))}
             </div>
+
+            <article className="card cyber-bureau-card">
+              <h2>Nepal Police Cyber Bureau</h2>
+              <p>For cyberbullying, online threats, scams, and other cybercrime reports.</p>
+              <div className="hospital-phones">
+                {cyberBureau.phones.map((phone) => (
+                  <a key={phone} href={`tel:${phone.replace(/[^\d+]/g, "")}`}>
+                    Call {phone}
+                  </a>
+                ))}
+                <a href={`mailto:${cyberBureau.email}`}>{cyberBureau.email}</a>
+              </div>
+              <a className="source-link" href={cyberBureau.website} target="_blank" rel="noreferrer">
+                Official Nepal Police Cyber Bureau website
+              </a>
+              <p className="form-note">Contact details can change; confirm them on the official website. For immediate physical danger, call Nepal Police at 100.</p>
+            </article>
 
             <h2 className="directory-heading">Hospitals by Province</h2>
             <div className="cards hospital-grid">

@@ -589,6 +589,35 @@ button:disabled {
   color: #7f1d1d;
 }
 
+.emergency-guidance {
+  margin: 28px 0;
+}
+
+.emergency-guidance > h2 {
+  margin-bottom: 12px;
+}
+
+.guidance-card h3 {
+  margin-bottom: 12px;
+}
+
+.guidance-card ol {
+  padding-left: 20px;
+}
+
+.guidance-card li {
+  margin: 9px 0;
+  line-height: 1.55;
+}
+
+.cyber-bureau-card {
+  margin-top: 24px;
+}
+
+.cyber-bureau-card .form-note {
+  margin-top: 14px;
+}
+
 .directory-heading {
   margin: 42px 0 0;
   font-size: 30px;
